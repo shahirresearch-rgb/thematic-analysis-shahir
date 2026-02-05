@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Systematic Thematic Analysis Toolkit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #1a202c;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .context-form {
+            background: #ebf8ff;
+            border: 2px solid #bee3f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .context-form h2 {
+            color: #2c5282;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .steps-section h2 {
+            color: #1a202c;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .step {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .step-header {
+            background: #f7fafc;
+            padding: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s;
+        }
+
+        .step-header:hover {
+            background: #edf2f7;
+        }
+
+        .step-header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .step-icon {
+            font-size: 1.2em;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #1a202c;
+            font-size: 1em;
+        }
+
+        .step-framework {
+            font-size: 0.85em;
+            color: #718096;
+            margin-top: 3px;
+        }
+
+        .step-content {
+            display: none;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .prompt-header h3 {
+            color: #1a202c;
+            font-size: 1em;
+        }
+
+        .copy-btn {
+            background: #3182ce;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #2c5282;
+        }
+
+        .copy-btn.copied {
+            background: #38a169;
+        }
+
+        .prompt-box {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+        }
+
+        .prompt-box pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+
+        .instruction-box {
+            background: #fefcbf;
+            border: 1px solid #f6e05e;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .instruction-box p {
+            font-size: 0.9em;
+            color: #744210;
+        }
+
+        .instruction-box strong {
+            color: #975a16;
+        }
+
+        .quick-ref {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .quick-ref h3 {
+            color: #1a202c;
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        .quick-ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .ref-item {
+            font-size: 0.9em;
+        }
+
+        .ref-title {
+            font-weight: 600;
+            color: #2c5282;
+            margin-bottom: 5px;
+        }
+
+        .ref-content {
+            color: #4a5568;
+        }
+
+        .save-btn {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+
+        .save-btn:hover {
+            background: #38a169;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .copy-btn, .save-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Systematic Thematic Analysis Toolkit</h1>
+        <p class="subtitle">Based on Naeem et al. (2025) methodology - AI-Assisted Qualitative Research</p>
+
+        <!-- Research Context Form -->
+        <div class="context-form">
+            <h2>📋 Research Context (Fill Once, Use for All Steps)</h2>
+            
+            <div class="form-group">
+                <label for="researchAim">Research Aim *</label>
+                <textarea id="researchAim" rows="2" placeholder="The primary aim of this study is to..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="researchObjectives">Research Objectives *</label>
+                <textarea id="researchObjectives" rows="2" placeholder="1. To explore... 2. To understand... 3. To examine..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="researchQuestions">Research Question(s) *</label>
+                <textarea id="researchQuestions" rows="2" placeholder="What factors influence...? How do users experience...?"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="methodology">Methodology *</label>
+                <input type="text" id="methodology" placeholder="e.g., constructivist ethnographic approach, exploratory qualitative study, phenomenological research">
+            </div>
+
+            <div class="form-group">
+                <label for="participants">Data Type & Participants *</label>
+                <input type="text" id="participants" placeholder="e.g., 15 semi-structured interviews with healthcare professionals in UK hospitals">
+            </div>
+
+            <div class="form-group">
+                <label for="philosophical">Philosophical Underpinnings *</label>
+                <textarea id="philosophical" rows="2" placeholder="e.g., Interpretivist epistemology, social constructivism, critical realism"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="theoretical">Theoretical Framework *</label>
+                <textarea id="theoretical" rows="3" placeholder="e.g., This study is guided by Technology Acceptance Model (TAM) which proposes..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="transcript">Transcript/Data (Required for Step 1)</label>
+                <textarea id="transcript" rows="6" placeholder="Paste your interview transcript, focus group data, app reviews, or other qualitative data here..."></textarea>
+            </div>
+
+            <button class="save-btn" onclick="saveFormData()">💾 Save Context to Browser</button>
+        </div>
+
+        <!-- Steps Section -->
+        <div class="steps-section">
+            <h2>🔍 Analysis Steps</h2>
+
+            <!-- Step 1 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(1)">
+                    <div class="step-header-left">
+                        <span class="step-icon" id="icon-1">▶</span>
+                        <div>
+                            <div class="step-title">Step 1: Familiarization & Quotation Selection</div>
+                            <div class="step-framework">Research Context Training</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-content" id="content-1">
+                    <div class="prompt-header">
+                        <h3>ChatGPT Prompt</h3>
+                        <button class="copy-btn" onclick="copyPrompt(1)">
+                            <span id="copy-icon-1">📋</span>
+                            <span id="copy-text-1">Copy Prompt</span>
+                        </button>
+                    </div>
+                    <div class="prompt-box">
+                        <pre id="prompt-1"></pre>
+                    </div>
+                    <div class="instruction-box">
+                        <p><strong>Next:</strong> Copy this prompt, paste it into ChatGPT. Wait for ChatGPT to confirm understanding and provide selected quotations. Then proceed to Step 2.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(2)">
+                    <div class="step-header-left">
+                        <span class="step-icon" id="icon-2">▶</span>
+                        <div>
+                            <div class="step-title">Step 2: Keywords Selection</div>
+                            <div class="step-framework">6 Rs Framework (Realness, Richness, Repetition, Rationale, Repartee, Regal)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-content" id="content-2">
+                    <div class="prompt-header">
+                        <h3>ChatGPT Prompt</h3>
+                        <button class="copy-btn" onclick="copyPrompt(2)">
+                            <span id="copy-icon-2">📋</span>
+                            <span id="copy-text-2">Copy Prompt</span>
+                        </button>
+                    </div>
+                    <div class="prompt-box">
+                        <pre id="prompt-2"></pre>
+                    </div>
+                    <div class="instruction-box">
+                        <p><strong>Next:</strong> Review keywords generated by ChatGPT. Copy them and use them in Step 3 for coding.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(3)">
+                    <div class="step-header-left">
+                        <span class="step-icon" id="icon-3">▶</span>
+                        <div>
+                            <div class="step-title">Step 3: Coding</div>
+                            <div class="step-framework">6 Rs Framework (Robust, Reflective, Resplendent, Relevant, Radical, Righteous)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-content" id="content-3">
+                    <div class="prompt-header">
+                        <h3>ChatGPT Prompt</h3>
+                        <button class="copy-btn" onclick="copyPrompt(3)">
+                            <span id="copy-icon-3">📋</span>
+                            <span id="copy-text-3">Copy Prompt</span>
+                        </button>
+                    </div>
+                    <div class="prompt-box">
+                        <pre id="prompt-3"></pre>
+                    </div>
+                    <div class="instruction-box">
+                        <p><strong>Next:</strong> Paste keywords from Step 2 where indicated. ChatGPT will generate codes (max 3 words each). Use these codes in Step 4.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(4)">
+                    <div class="step-header-left">
+                        <span class="step-icon" id="icon-4">▶</span>
+                        <div>
+                            <div class="step-title">Step 4: Theme Development</div>
+                            <div class="step-framework">4 Rs Framework (Reciprocal, Recognizable, Responsive, Resourceful)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-content" id="content-4">
+                    <div class="prompt-header">
+                        <h3>ChatGPT Prompt</h3>
+                        <button class="copy-btn" onclick="copyPrompt(4)">
+                            <span id="copy-icon-4">📋</span>
+                            <span id="copy-text-4">Copy Prompt</span>
+                        </button>
+                    </div>
+                    <div class="prompt-box">
+                        <pre id="prompt-4"></pre>
+                    </div>
+                    <div class="instruction-box">
+                        <p><strong>Next:</strong> Paste codes from Step 3 where indicated. ChatGPT will cluster codes into themes. Use themes in Step 5.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(5)">
+                    <div class="step-header-left">
+                        <span class="step-icon" id="icon-5">▶</span>
+                        <div>
+                            <div class="step-title">Step 5: Conceptualization</div>
+                            <div class="step-framework">Theory Integration & Interpretation</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-content" id="content-5">
+                    <div class="prompt-header">
+                        <h3>ChatGPT Prompt</h3>
+                        <button class="copy-btn" onclick="copyPrompt(5)">
+                            <span id="copy-icon-5">📋</span>
+                            <span id="copy-text-5">Copy Prompt</span>
+                        </button>
+                    </div>
+                    <div class="prompt-box">
+                        <pre id="prompt-5"></pre>
+                    </div>
+                    <div class="instruction-box">
+                        <p><strong>Next:</strong> Paste themes from Step 4. ChatGPT will develop theoretical concepts linked to your framework. Use concepts in Step 6.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(6)">
+                    <div class="step-header-left">
+                        <span class="step-icon" id="icon-6">▶</span>
+                        <div>
+                            <div class="step-title">Step 6: Conceptual Model Development</div>
+                            <div class="step-framework">Synthesis & Framework Creation</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-content" id="content-6">
+                    <div class="prompt-header">
+                        <h3>ChatGPT Prompt</h3>
+                        <button class="copy-btn" onclick="copyPrompt(6)">
+                            <span id="copy-icon-6">📋</span>
+                            <span id="copy-text-6">Copy Prompt</span>
+                        </button>
+                    </div>
+                    <div class="prompt-box">
+                        <pre id="prompt-6"></pre>
+                    </div>
+                    <div class="instruction-box">
+                        <p><strong>Final Step:</strong> Paste all previous outputs (keywords, codes, themes, concepts). ChatGPT will synthesize into a conceptual model/framework.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="quick-ref">
+            <h3>📚 Quick Reference Guide</h3>
+            <div class="quick-ref-grid">
+                <div class="ref-item">
+                    <div class="ref-title">6 Rs - Keywords</div>
+                    <div class="ref-content">Realness, Richness, Repetition, Rationale, Repartee, Regal</div>
+                </div>
+                <div class="ref-item">
+                    <div class="ref-title">6 Rs - Coding</div>
+                    <div class="ref-content">Robust, Reflective, Resplendent, Relevant, Radical, Righteous</div>
+                </div>
+                <div class="ref-item">
+                    <div class="ref-title">4 Rs - Themes</div>
+                    <div class="ref-content">Reciprocal, Recognizable, Responsive, Resourceful</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load saved data on page load
+        window.onload = function() {
+            loadFormData();
+            generateAllPrompts();
+        };
+
+        // Toggle step visibility
+        function toggleStep(stepNum) {
+            const content = document.getElementById('content-' + stepNum);
+            const icon = document.getElementById('icon-' + stepNum);
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.textContent = '▶';
+            } else {
+                content.classList.add('active');
+                icon.textContent = '▼';
+                generatePrompt(stepNum);
+            }
+        }
+
+        // Generate prompt for specific step
+        function generatePrompt(stepNum) {
+            const formData = getFormData();
+            let prompt = '';
+
+            switch(stepNum) {
+                case 1:
+                    prompt = `FAMILIARIZATION PROMPT - PART 1: Training ChatGPT
+
+This research analyses primary data to achieve the research aim by answering the following research questions.
+
+**Research Aim:** ${formData.researchAim || '[INSERT YOUR AIM]'}
+
+**Research Objectives:** ${formData.researchObjectives || '[INSERT OBJECTIVES]'}
+
+**Research Question(s):** ${formData.researchQuestions || '[INSERT QUESTIONS]'}
+
+**Methodology:** This study follows ${formData.methodology || '[INSERT METHODOLOGY - e.g., constructivist ethnographic approach, exploratory research, inductive approach]'}
+
+**Context of the Research:**
+- Data type: ${formData.participants || '[INSERT - e.g., app reviews, semi-structured interviews, focus groups]'}
+- Participants: ${formData.participants || '[INSERT - number, background, industry]'}
+
+**Philosophical Underpinnings:** ${formData.philosophical || '[INSERT - your epistemological stance]'}
+
+**Theoretical Framework:** ${formData.theoretical || '[INSERT - theories guiding your research]'}
+
+Prior to reading the transcript, please review the above background material to familiarize yourself with the research problem, research question, methodology and context.
+
+I will ask you to undertake systematic thematic analysis involving: the selection of quotations, selection of keywords, development of codes, development of themes, and the conceptualization and development of a conceptual framework using the six steps to systematic thematic analysis introduced by Naeem et al. (2023).
+
+Please summarize your understanding of:
+1. The six steps of systematic thematic analysis
+2. The 6 Rs for keyword selection (Realness, Richness, Repetition, Rationale, Repartee, Regal)
+3. The 6 Rs for coding (Robust, Reflective, Resplendent, Relevant, Radical, Righteous)
+4. The 4 Rs for themes (Reciprocal, Recognizable, Responsive, Resourceful)
+
+---
+
+FAMILIARIZATION PROMPT - PART 2: Quotation Selection
+
+Taking into account the collective research aim, objectives, methodology, theoretical framework and philosophical underpinnings, please identify relevant quotations to extract excerpts from the data that answer the research question.
+
+The selection process must be guided by:
+- Research aim & objectives: ${formData.researchAim || '[INSERT]'}
+- Methodology: ${formData.methodology || '[INSERT]'}
+- Theoretical Framework: ${formData.theoretical || '[INSERT]'}
+- Research Philosophy: ${formData.philosophical || '[INSERT]'}
+- Research Question: ${formData.researchQuestions || '[INSERT]'}
+
+**Data/Transcript:**
+${formData.transcript || '[PASTE YOUR TRANSCRIPT HERE]'}`;
+                    break;
+
+                case 2:
+                    prompt = `STEP 2: KEYWORD SELECTION PROMPT
+
+Based on the systematic thematic analysis process introduced by Naeem et al. (2023) and the crucial role of keyword selection, please consider the following information to aid your selection of appropriate keywords.
+
+Please make sure that the keywords reflect the participants' points of view and insights to directly answer the research question and understand the research phenomenon under study.
+
+**Please utilize the 6 Rs framework:**
+- **Realness** - reflecting genuine participant experience
+- **Richness** - meaningful, strong, powerful, relevant to research question
+- **Repetition** - same word repeated or different words with same meaning
+- **Rationale** - strong reason or logic
+- **Repartee** - linked to study context
+- **Regal** - crucial for understanding
+
+**Research Information:**
+- Research question: ${formData.researchQuestions || '[INSERT]'}
+- Phenomenon under study: ${formData.researchAim || '[INSERT]'}
+- Methodology: ${formData.methodology || '[INSERT]'}
+
+**Data:** ${formData.transcript || '[PASTE DATA FROM STEP 1 OR FULL TRANSCRIPT]'}
+
+In selecting keywords, please ensure they:
+- Are meaningful and help answer the research question
+- Act as analytical anchors - helpful in building narrative based on participants' own words
+- Represent participants' major ideas and capture major chunks of their experiences
+- Help integrate various data points and participant perspectives
+- Link to research problem, questions, theories, methodology`;
+                    break;
+
+                case 3:
+                    prompt = `STEP 3: CODING PROMPT
+
+We now move to the third step: Coding. The aim of coding is to use one or more words to jointly represent a group of keywords and quotations to answer the research question.
+
+Please take an abductive approach to developing potential meaningful codes, while considering the following information. These codes should reflect the essence of participants' points of view in a conceptual form. **Codes should consist of a maximum of three words.**
+
+**Please ensure codes reflect the 6 Rs coding framework:**
+- **Robust** - comprehensive to enable interpretation
+- **Reflective** - reflect selected keywords and quotations
+- **Resplendent** - rich and conceptually powerful
+- **Relevant** - related to the research
+- **Radical** - new contribution
+- **Righteous** - ethical and contextually correct
+
+**Research Information:**
+- Research question: ${formData.researchQuestions || '[INSERT]'}
+- Research aim: ${formData.researchAim || '[INSERT]'}
+- Theoretical framework: ${formData.theoretical || '[INSERT]'}
+
+**Data segments:** [PASTE YOUR DATA SEGMENTS]
+**Identified keywords:** [PASTE KEYWORDS FROM STEP 2]
+**Selected quotations:** [PASTE QUOTATIONS FROM STEP 1]
+
+Please develop codes that:
+- Contribute to answering the research question
+- Are developed through consideration of keywords and all selected quotations
+- Accommodate abductive reasoning by integrating data-driven insights and theoretical frameworks`;
+                    break;
+
+                case 4:
+                    prompt = `STEP 4: THEME DEVELOPMENT PROMPT
+
+Theming is a process of clustering codes based on their relationship to one another, in that they either fully or partially answer the research question.
+
+Given the set of codes and keywords, please suggest appropriate themes to answer the research question and achieve research aim.
+
+**Your theme development should be guided by the 4 Rs framework:**
+- **Reciprocal** - connect codes together in meaningful unique way
+- **Recognizable** - reflect the actual data
+- **Responsive** - responsive to research question and aim
+- **Resourceful** - rich to tell the story of the research
+
+**Requirements:**
+- Proposed themes should be different from each other yet interconnected
+- All suggested themes together need to reflect the data appropriately
+- Themes must show theoretical and conceptual adequacy
+- Themes should be comprehensive in achieving the research aim
+
+**Research Information:**
+- Research objective: ${formData.researchObjectives || '[INSERT]'}
+- Research question: ${formData.researchQuestions || '[INSERT]'}
+- Theoretical underpinning: ${formData.theoretical || '[INSERT]'}
+
+**Data:**
+- Coded data segments: [PASTE DATA SEGMENTS]
+- Identified keywords: [PASTE KEYWORDS FROM STEP 2]
+- Identified codes: [PASTE CODES FROM STEP 3]`;
+                    break;
+
+                case 5:
+                    prompt = `STEP 5: CONCEPTUALIZATION PROMPT
+
+In the conceptualization step we aim to develop concepts based on our interpretation of themes, keywords and codes. The concepts should link with theory in the context of this research. Concepts should help answer the research questions.
+
+Please define each concept. The definitions should adhere to the principles of clarity, and cohere with the theoretical and philosophical context of this research.
+
+**To guide this process, please consider:**
+- Research question: ${formData.researchQuestions || '[INSERT]'}
+- Theoretical underpinnings: ${formData.theoretical || '[INSERT - detail major factors of theory]'}
+- Philosophical underpinnings: ${formData.philosophical || '[INSERT]'}
+
+**Data from previous steps:**
+- Themes: [PASTE THEMES FROM STEP 4]
+- Keywords: [PASTE KEYWORDS FROM STEP 2]
+- Codes: [PASTE CODES FROM STEP 3]
+
+**Questions to guide conceptualization:**
+- Are definitions clear and explicit in theoretical context?
+- Do new concepts enhance understanding of research findings?
+- Are they theoretically and philosophically accurate?
+- Are they traceable from primary data?
+- Do they reflect actual data?
+- Are concepts grounded philosophically, analytically and theoretically?
+- Are they appropriate to justify research outcomes?
+- Are concepts theoretically interconnected for developing a conceptual model?`;
+                    break;
+
+                case 6:
+                    prompt = `STEP 6: CONCEPTUAL MODEL DEVELOPMENT PROMPT
+
+This is the last step in the systematic thematic analysis process. Your goal is to synthesize the research findings into a conceptual model.
+
+Link these concepts with a figure or diagram that proposes a feasible solution to the research problem. The conceptual model must contribute to both managerial practices and theory.
+
+**The proposed conceptual model should answer:**
+- What are the key concepts of existing theory?
+- What are the new concepts developed through this research?
+- How are the newly developed concepts related to existing theory?
+- What makes these concepts closely related in the context of this research?
+- How do the findings work together to answer the research question?
+
+**As you formulate the conceptual framework, consider:**
+- Research question: ${formData.researchQuestions || '[INSERT]'}
+- Research objectives: ${formData.researchObjectives || '[INSERT]'}
+- Theoretical underpinnings: ${formData.theoretical || '[INSERT]'}
+- Philosophical underpinnings: ${formData.philosophical || '[INSERT]'}
+
+**Data from previous steps:**
+- Keywords: [PASTE FROM STEP 2]
+- Codes: [PASTE FROM STEP 3]
+- Themes: [PASTE FROM STEP 4]
+- Concepts: [PASTE FROM STEP 5]
+
+**The conceptual model must:**
+- Build a story explaining why findings are meaningful
+- Show how components work together to answer research question
+- Be theoretically and philosophically grounded
+- Be evidenced based on actual data
+- Lead to both theoretical and practical understanding
+- Explain the HOW, WHY, and WHAT`;
+                    break;
+            }
+
+            document.getElementById('prompt-' + stepNum).textContent = prompt;
+        }
+
+        // Generate all prompts
+        function generateAllPrompts() {
+            for (let i = 1; i <= 6; i++) {
+                generatePrompt(i);
+            }
+        }
+
+        // Copy prompt to clipboard
+        function copyPrompt(stepNum) {
+            const prompt = document.getElementById('prompt-' + stepNum).textContent;
+            navigator.clipboard.writeText(prompt).then(() => {
+                const btn = document.querySelector(`#copy-text-${stepNum}`);
+                const icon = document.querySelector(`#copy-icon-${stepNum}`);
+                const copyBtn = btn.closest('.copy-btn');
+                
+                btn.textContent = 'Copied!';
+                icon.textContent = '✓';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.textContent = 'Copy Prompt';
+                    icon.textContent = '📋';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Get form data
+        function getFormData() {
+            return {
+                researchAim: document.getElementById('researchAim').value,
+                researchObjectives: document.getElementById('researchObjectives').value,
+                researchQuestions: document.getElementById('researchQuestions').value,
+                methodology: document.getElementById('methodology').value,
+                participants: document.getElementById('participants').value,
+                philosophical: document.getElementById('philosophical').value,
+                theoretical: document.getElementById('theoretical').value,
+                transcript: document.getElementById('transcript').value
+            };
+        }
+
+        // Save form data to localStorage
+        function saveFormData() {
+            const formData = getFormData();
+            localStorage.setItem('thematicAnalysisData', JSON.stringify(formData));
+            alert('✓ Context saved! Your data will be remembered even if you close this page.');
+            generateAllPrompts();
+        }
+
+        // Load form data from localStorage
+        function loadFormData() {
+            const saved = localStorage.getItem('thematicAnalysisData');
+            if (saved) {
+                const formData = JSON.parse(saved);
+                document.getElementById('researchAim').value = formData.researchAim || '';
+                document.getElementById('researchObjectives').value = formData.researchObjectives || '';
+                document.getElementById('researchQuestions').value = formData.researchQuestions || '';
+                document.getElementById('methodology').value = formData.methodology || '';
+                document.getElementById('participants').value = formData.participants || '';
+                document.getElementById('philosophical').value = formData.philosophical || '';
+                document.getElementById('theoretical').value = formData.theoretical || '';
+                document.getElementById('transcript').value = formData.transcript || '';
+            }
+        }
+
+        // Update prompts when form fields change
+        document.querySelectorAll('input, textarea').forEach(element => {
+            element.addEventListener('input', generateAllPrompts);
+        });
+    </script>
+</body>
+</html>
